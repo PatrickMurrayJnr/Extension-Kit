@@ -1,0 +1,237 @@
+{
+  "FlowDefinitions": [
+    {
+      "FlowId": "7ec66987-a0ee-4a55-87f4-59d906a18d14",
+      "FlowType": "Customer",
+      "Version": 17,
+      "Description": "ARR - PM - SCH - Get Supplier Details",
+      "DetailedDescription": "Call the supplier API for detail them sents a email with them.",
+      "UserId": "b59153ce-4827-4b6e-937a-0671e0e5a0b6\\system.psa401@u4ia.io",
+      "TenantId": "",
+      "Trigger": {
+        "Type": "scheduler",
+        "Version": 1,
+        "Config": {
+          "OccurrenceFrequency": "Daily",
+          "DailyConfiguration": {
+            "DailyFrequencyType": "OnceAt",
+            "DailyFrequencyDayStep": 1,
+            "DailyFrequencyOneOffTime": "11:30:00"
+          }
+        }
+      },
+      "Actions": [
+        {
+          "Type": "http-request",
+          "Version": 1,
+          "Filter": [],
+          "Condition": [],
+          "Configurations": [],
+          "Input": {
+            "Name": "bd347b35-46cd-41a5-8a7b-3a581503e3f6",
+            "Properties": [
+              {
+                "Name": "AuthenticationType",
+                "Value": {
+                  "Text": "Bearer"
+                }
+              },
+              {
+                "Name": "IdsUrl",
+                "Value": {
+                  "Text": "{{parameters.pm_erpx_token_endpoint}}"
+                }
+              },
+              {
+                "Name": "Client",
+                "Value": {
+                  "Text": "{{parameters.pm_erpx_client_id}}"
+                }
+              },
+              {
+                "Name": "ClientSecret",
+                "Value": {
+                  "Text": "{{parameters.pm_erpx_client_secret}}"
+                }
+              },
+              {
+                "Name": "RequestedScope",
+                "Value": {
+                  "Text": "{{parameters.pm_erpx_scope}}"
+                }
+              },
+              {
+                "Name": "Method",
+                "Value": {
+                  "Text": "GET"
+                }
+              },
+              {
+                "Name": "Url",
+                "Value": {
+                  "Text": "https://eu01-npe.erpx-api.unit4cloud.com/v1/suppliers/306501?companyId=PSO"
+                }
+              },
+              {
+                "Name": "TenantId",
+                "Value": {
+                  "Text": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "json-parse",
+          "Version": 2,
+          "Filter": [
+            {
+              "BodyPath": "{{ step1.StatusCode }}",
+              "GroupIndex": "",
+              "NotOperator": false,
+              "Operation": 2,
+              "Operator": 0,
+              "Value": "200"
+            }
+          ],
+          "Condition": [],
+          "Configurations": [],
+          "Input": {
+            "Name": "41715a2b-7526-44b9-b0ab-6fa18a32006d",
+            "Properties": [
+              {
+                "Name": "SchemaSource",
+                "Value": {
+                  "Text": "Content"
+                }
+              },
+              {
+                "Name": "Schema",
+                "Value": {
+                  "Text": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"properties\":{\"bankAccount\":{\"type\":\"string\"},\"companyId\":{\"type\":\"string\"},\"companyRegistrationNumber\":{\"type\":\"string\"},\"countryCode\":{\"type\":\"string\"},\"customerId\":{\"type\":\"string\"},\"expiryDate\":{\"type\":\"string\"},\"externalReference\":{\"type\":\"string\"},\"headOffice\":{\"type\":\"string\"},\"languageCode\":{\"type\":\"string\"},\"priority\":{\"type\":\"integer\"},\"aliasName\":{\"type\":\"string\"},\"status\":{\"type\":\"string\"},\"supplierGroupId\":{\"type\":\"string\"},\"supplierId\":{\"type\":\"string\"},\"supplierName\":{\"type\":\"string\"},\"swift\":{\"type\":\"string\"},\"note\":{\"type\":\"string\"},\"vatRegistrationNumber\":{\"type\":\"string\"},\"workflowState\":{\"type\":\"string\"},\"lastUpdated\":{\"type\":\"object\",\"properties\":{\"updatedAt\":{\"type\":\"string\"},\"updatedBy\":{\"type\":\"string\"}},\"required\":[\"updatedAt\",\"updatedBy\"]},\"invoice\":{\"type\":\"object\",\"properties\":{\"calculatePayDiscountOnTax\":{\"type\":\"boolean\"},\"creditLimit\":{\"type\":\"integer\"},\"currencyCode\":{\"type\":\"string\"},\"discountCode\":{\"type\":\"string\"},\"hasFixedCurrency\":{\"type\":\"boolean\"},\"hasFixedPaymentTerms\":{\"type\":\"boolean\"},\"hasFixedPaymethod\":{\"type\":\"boolean\"},\"hasFixedTaxCode\":{\"type\":\"boolean\"},\"hasFixedTaxSystem\":{\"type\":\"boolean\"},\"message\":{\"type\":\"string\"},\"paymentTermsId\":{\"type\":\"string\"},\"paymentMethod\":{\"type\":\"string\"},\"taxCode\":{\"type\":\"string\"},\"taxFilingRequirement\":{\"type\":\"string\"},\"taxSystem\":{\"type\":\"string\"}},\"required\":[\"calculatePayDiscountOnTax\",\"creditLimit\",\"currencyCode\",\"discountCode\",\"hasFixedCurrency\",\"hasFixedPaymentTerms\",\"hasFixedPaymethod\",\"hasFixedTaxCode\",\"hasFixedTaxSystem\",\"message\",\"paymentTermsId\",\"paymentMethod\",\"taxCode\",\"taxFilingRequirement\",\"taxSystem\"]},\"payment\":{\"type\":\"object\",\"properties\":{\"cashDelay\":{\"type\":\"integer\"},\"clearingSystemIdCode\":{\"type\":\"string\"},\"bankAscription\":{\"type\":\"string\"},\"bankClearingCode\":{\"type\":\"string\"},\"hasFixedPaymentRecipient\":{\"type\":\"boolean\"},\"nachaBankAccountType\":{\"type\":\"string\"},\"iban\":{\"type\":\"string\"},\"otherAccount\":{\"type\":\"string\"},\"paymentDelay\":{\"type\":\"integer\"},\"payRecipient\":{\"type\":\"string\"},\"postalAccount\":{\"type\":\"string\"},\"qrIban\":{\"type\":\"string\"}},\"required\":[\"cashDelay\",\"clearingSystemIdCode\",\"bankAscription\",\"bankClearingCode\",\"hasFixedPaymentRecipient\",\"nachaBankAccountType\",\"iban\",\"otherAccount\",\"paymentDelay\",\"payRecipient\",\"postalAccount\",\"qrIban\"]},\"contactPoints\":{\"type\":\"array\",\"items\":[{\"type\":\"object\",\"properties\":{\"additionalContactInfo\":{\"type\":\"object\",\"properties\":{\"contactPerson\":{\"type\":\"string\"},\"contactPosition\":{\"type\":\"string\"},\"eMail\":{\"type\":\"string\"},\"eMailCc\":{\"type\":\"string\"},\"gtin\":{\"type\":\"string\"},\"url\":{\"type\":\"string\"}},\"required\":[\"contactPerson\",\"contactPosition\",\"eMail\",\"eMailCc\",\"gtin\",\"url\"]},\"address\":{\"type\":\"object\",\"properties\":{\"countryCode\":{\"type\":\"string\"},\"place\":{\"type\":\"string\"},\"postcode\":{\"type\":\"string\"},\"province\":{\"type\":\"string\"},\"streetAddress\":{\"type\":\"string\"}},\"required\":[\"countryCode\",\"place\",\"postcode\",\"province\",\"streetAddress\"]},\"contactPointType\":{\"type\":\"string\"},\"lastUpdated\":{\"type\":\"object\",\"properties\":{\"updatedAt\":{\"type\":\"string\"},\"updatedBy\":{\"type\":\"string\"}},\"required\":[\"updatedAt\",\"updatedBy\"]},\"phoneNumbers\":{\"type\":\"object\",\"properties\":{\"telephone1\":{\"type\":\"string\"},\"telephone2\":{\"type\":\"string\"},\"telephone3\":{\"type\":\"string\"},\"telephone4\":{\"type\":\"string\"},\"telephone5\":{\"type\":\"string\"},\"telephone6\":{\"type\":\"string\"},\"telephone7\":{\"type\":\"string\"}},\"required\":[\"telephone1\",\"telephone2\",\"telephone3\",\"telephone4\",\"telephone5\",\"telephone6\",\"telephone7\"]},\"sortOrder\":{\"type\":\"integer\"}},\"required\":[\"additionalContactInfo\",\"address\",\"contactPointType\",\"lastUpdated\",\"phoneNumbers\",\"sortOrder\"]}]},\"customFieldGroups\":{\"type\":\"object\",\"properties\":{\"imdunsdetail\":{\"type\":\"object\",\"properties\":{\"duns_number_fx\":{\"type\":\"string\"},\"monitoring_fx\":{\"type\":\"boolean\"},\"frequency_fx\":{\"type\":\"string\"},\"monitoring_status_fx\":{\"type\":\"string\"},\"duns_update_date_fx\":{\"type\":\"string\"}},\"required\":[\"duns_number_fx\",\"monitoring_fx\",\"frequency_fx\",\"monitoring_status_fx\",\"duns_update_date_fx\"]},\"imdunsrank1\":{\"type\":\"array\",\"items\":{}},\"imdunsrank2\":{\"type\":\"array\",\"items\":{}},\"imdunsrank3\":{\"type\":\"array\",\"items\":{}},\"imdunsrank4\":{\"type\":\"array\",\"items\":{}},\"imdunsrank5\":{\"type\":\"array\",\"items\":{}},\"s2c\":{\"type\":\"object\",\"properties\":{\"micat_fx\":{\"type\":\"integer\"}},\"required\":[\"micat_fx\"]},\"imcocname\":{\"type\":\"object\",\"properties\":{\"entity_name_fx\":{\"type\":\"string\"}},\"required\":[\"entity_name_fx\"]},\"imcocretry\":{\"type\":\"object\",\"properties\":{\"retry_interval_fx\":{\"type\":\"string\"}},\"required\":[\"retry_interval_fx\"]},\"imcocupdate\":{\"type\":\"object\",\"properties\":{\"collection_status_fx\":{\"type\":\"string\"},\"return_message_fx\":{\"type\":\"string\"},\"check_date_fx\":{\"type\":\"string\"}},\"required\":[\"collection_status_fx\",\"return_message_fx\",\"check_date_fx\"]},\"credcheck\":{\"type\":\"object\",\"properties\":{\"cr_commonvalue_fx\":{\"type\":\"string\"},\"description_fx\":{\"type\":\"string\"},\"provider_value_fx\":{\"type\":\"integer\"},\"credit_limit_fx\":{\"type\":\"integer\"},\"last_credit_check_fx\":{\"type\":\"string\"},\"trigger_new_rating_fx\":{\"type\":\"boolean\"}},\"required\":[\"cr_commonvalue_fx\",\"description_fx\",\"provider_value_fx\",\"credit_limit_fx\",\"last_credit_check_fx\",\"trigger_new_rating_fx\"]},\"credaddinf\":{\"type\":\"object\",\"properties\":{\"lineofbuscode_fx\":{\"type\":\"string\"},\"lineofbusiness_fx\":{\"type\":\"string\"},\"noofemployees_fx\":{\"type\":\"string\"},\"turnover_fx\":{\"type\":\"string\"}},\"required\":[\"lineofbuscode_fx\",\"lineofbusiness_fx\",\"noofemployees_fx\",\"turnover_fx\"]},\"psopa01\":{\"type\":\"object\",\"properties\":{\"minority_owned_fx\":{\"type\":\"boolean\"},\"women_owned_fx\":{\"type\":\"boolean\"},\"veteran_owned_fx\":{\"type\":\"boolean\"},\"diversity_perce_fx\":{\"type\":\"integer\"}},\"required\":[\"minority_owned_fx\",\"women_owned_fx\",\"veteran_owned_fx\",\"diversity_perce_fx\"]}},\"required\":[\"imdunsdetail\",\"imdunsrank1\",\"imdunsrank2\",\"imdunsrank3\",\"imdunsrank4\",\"imdunsrank5\",\"s2c\",\"imcocname\",\"imcocretry\",\"imcocupdate\",\"credcheck\",\"credaddinf\",\"psopa01\"]},\"relatedValues\":{\"type\":\"array\",\"items\":[{\"type\":\"object\",\"properties\":{\"unitValue\":{\"type\":\"integer\"},\"relationGroup\":{\"type\":\"string\"},\"relationId\":{\"type\":\"string\"},\"relationName\":{\"type\":\"string\"},\"relatedValue\":{\"type\":\"string\"},\"percentage\":{\"type\":\"integer\"},\"dateFrom\":{\"type\":\"string\"},\"dateTo\":{\"type\":\"string\"},\"relId\":{\"type\":\"string\"}},\"required\":[\"unitValue\",\"relationGroup\",\"relationId\",\"relationName\",\"relatedValue\",\"percentage\",\"dateFrom\",\"dateTo\",\"relId\"]},{\"type\":\"object\",\"properties\":{\"unitValue\":{\"type\":\"integer\"},\"relationGroup\":{\"type\":\"string\"},\"relationId\":{\"type\":\"string\"},\"relationName\":{\"type\":\"string\"},\"relatedValue\":{\"type\":\"string\"},\"percentage\":{\"type\":\"integer\"},\"dateFrom\":{\"type\":\"string\"},\"dateTo\":{\"type\":\"string\"},\"relId\":{\"type\":\"string\"}},\"required\":[\"unitValue\",\"relationGroup\",\"relationId\",\"relationName\",\"relatedValue\",\"percentage\",\"dateFrom\",\"dateTo\",\"relId\"]}]}},\"required\":[\"bankAccount\",\"companyId\",\"companyRegistrationNumber\",\"countryCode\",\"customerId\",\"expiryDate\",\"externalReference\",\"headOffice\",\"languageCode\",\"priority\",\"aliasName\",\"status\",\"supplierGroupId\",\"supplierId\",\"supplierName\",\"swift\",\"note\",\"vatRegistrationNumber\",\"workflowState\",\"lastUpdated\",\"invoice\",\"payment\",\"contactPoints\",\"customFieldGroups\",\"relatedValues\"]}"
+                }
+              },
+              {
+                "Name": "SourceJson",
+                "Value": {
+                  "Text": "{{step1.Response}}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "email",
+          "Version": 1,
+          "Label": "Email Sender (Plain Text)",
+          "Filter": [],
+          "Condition": [],
+          "Configurations": [],
+          "Input": {
+            "Name": "f1827822-4c29-4480-8bff-5d45f29f8a6a",
+            "Properties": [
+              {
+                "Name": "To",
+                "Value": {
+                  "Text": "patrick.murray@arribatec.com"
+                }
+              },
+              {
+                "Name": "Subject",
+                "Value": {
+                  "Text": "Get Arribatec Data from ERPx - {{step2.ParsedContent.supplierName}} - Text"
+                }
+              },
+              {
+                "Name": "BodyFormat",
+                "Value": {
+                  "Text": "Text"
+                }
+              },
+              {
+                "Name": "Body",
+                "Value": {
+                  "Text": "New Account called {{step2.ParsedContent.supplierName}} with id {{step2.ParsedContent.supplierId}} is created."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "email",
+          "Version": 1,
+          "Label": "Email Sender (HTML Text)",
+          "Filter": [],
+          "Condition": [],
+          "Configurations": [],
+          "Input": {
+            "Name": "17321208-c533-41d4-8772-1b9b114d4ec3",
+            "Properties": [
+              {
+                "Name": "To",
+                "Value": {
+                  "Text": "patrick.murray@arribatec.com"
+                }
+              },
+              {
+                "Name": "Subject",
+                "Value": {
+                  "Text": "Get Arribatec Data from ERPx - {{step2.ParsedContent.supplierName}} - HTML"
+                }
+              },
+              {
+                "Name": "BodyFormat",
+                "Value": {
+                  "Text": "Html"
+                }
+              },
+              {
+                "Name": "Body",
+                "Value": {
+                  "Text": "<table border=\"1\" cellpadding=\"5\" cellspacing=\"0\">\n  <thead>\n    <tr>\n      <th>Supplier ID</th>\n      <th>Supplier Name</th>\n      <th>Supplier Group</th>\n      <th>Payment Method</th>\n    </tr>\n  </thead>\n  <tbody>\n    {% for item in step2.ParsedContent.supplierId %}\n    <tr>\n      <td>{{step2.ParsedContent.supplierId}}</td>\n      <td>{{step2.ParsedContent.supplierName}}</td>\n      <td>{{step2.ParsedContent.supplierGroupId}}</td>\n      <td>{{step2.ParsedContent.invoice.paymentMethod}}</td>\n    </tr>\n    {% endfor %}\n  </tbody>\n</table>"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "IsParked": false,
+      "Status": "Active",
+      "HasReferenceDiscrepancy": false,
+      "Configuration": {
+        "IsSensitive": false,
+        "StaticIP": false
+      },
+      "LastChangedBy": "b59153ce-4827-4b6e-937a-0671e0e5a0b6\\system.psa401@u4ia.io",
+      "LastChangedAt": "2026-03-02T13:25:15Z",
+      "LastAvailableHistoryAt": "0001-01-01T00:00:00",
+      "FeatureFlags": [
+        {
+          "Name": "enableAutomaticStepsRenumbering",
+          "IsEnabled": false
+        }
+      ],
+      "Tags": [
+        "arr-pm"
+      ]
+    }
+  ],
+  "Parameters": [
+    {
+      "Name": "pm_erpx_token_endpoint",
+      "Sensitive": true
+    },
+    {
+      "Name": "pm_erpx_client_id",
+      "Sensitive": true
+    },
+    {
+      "Name": "pm_erpx_client_secret",
+      "Sensitive": true
+    },
+    {
+      "Name": "pm_erpx_scope",
+      "Sensitive": true
+    }
+  ]
+}

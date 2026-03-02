@@ -1,0 +1,191 @@
+{
+  "FlowDefinitions": [
+    {
+      "FlowId": "50b20d80-de54-4ff4-9533-3707f78b0e63",
+      "FlowType": "Customer",
+      "Version": 33,
+      "Description": "ARR - PM - SCH - SFTP Connections - Amendments",
+      "DetailedDescription": "Connects to SFTP and read, created and delete files",
+      "UserId": "b59153ce-4827-4b6e-937a-0671e0e5a0b6\\system.psa401@u4ia.io",
+      "TenantId": "",
+      "Trigger": {
+        "Type": "scheduler",
+        "Version": 1,
+        "Config": {
+          "OccurrenceFrequency": "Daily",
+          "DailyConfiguration": {
+            "DailyFrequencyType": "OnceAt",
+            "DailyFrequencyDayStep": 1,
+            "DailyFrequencyOneOffTime": "11:45:00"
+          }
+        }
+      },
+      "Actions": [
+        {
+          "Type": "sftp-list",
+          "Version": 1,
+          "Filter": [],
+          "Condition": [],
+          "Configurations": [],
+          "Input": {
+            "Name": "65ebe4ec-d605-4715-94da-4a077367c1b3",
+            "Properties": [
+              {
+                "Name": "TenantId",
+                "Value": {
+                  "Text": ""
+                }
+              },
+              {
+                "Name": "ConnectionName",
+                "Value": {
+                  "Text": "f5d95c91-af4c-4069-9461-a543e23f454e"
+                }
+              },
+              {
+                "Name": "WorkingPath",
+                "Value": {
+                  "Text": "/EK-Temp/Source"
+                }
+              },
+              {
+                "Name": "ListRecursively",
+                "Value": {
+                  "Text": true
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "sftp-get-content",
+          "Version": 1,
+          "Filter": [],
+          "Condition": [],
+          "Configurations": [],
+          "Input": {
+            "Name": "4557438b-3247-4f80-a3ae-5f407a21ec54",
+            "Properties": [
+              {
+                "Name": "TenantId",
+                "Value": {
+                  "Text": ""
+                }
+              },
+              {
+                "Name": "ConnectionName",
+                "Value": {
+                  "Text": "f5d95c91-af4c-4069-9461-a543e23f454e"
+                }
+              },
+              {
+                "Name": "WorkingPath",
+                "Value": {
+                  "Text": "EK-Temp/Source/This a test file 1.docx"
+                }
+              },
+              {
+                "Name": "InferContentType",
+                "Value": {
+                  "Text": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "sftp-create",
+          "Version": 1,
+          "Filter": [],
+          "Condition": [],
+          "Configurations": [],
+          "Input": {
+            "Name": "4d390e4c-5d97-47d7-a667-7f1c9af0aa04",
+            "Properties": [
+              {
+                "Name": "TenantId",
+                "Value": {
+                  "Text": ""
+                }
+              },
+              {
+                "Name": "ConnectionName",
+                "Value": {
+                  "Text": "f5d95c91-af4c-4069-9461-a543e23f454e"
+                }
+              },
+              {
+                "Name": "WorkingPath",
+                "Value": {
+                  "Text": "/EK-Temp/Destination/"
+                }
+              },
+              {
+                "Name": "FileName",
+                "Value": {
+                  "Text": "This a test file 1.docx"
+                }
+              },
+              {
+                "Name": "FileContent",
+                "Value": {
+                  "Text": "{{step2.FileContent}}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "sftp-delete",
+          "Version": 1,
+          "Filter": [],
+          "Condition": [],
+          "Configurations": [],
+          "Input": {
+            "Name": "5cd4e35f-4112-478d-979a-5177e69d3a71",
+            "Properties": [
+              {
+                "Name": "TenantId",
+                "Value": {
+                  "Text": ""
+                }
+              },
+              {
+                "Name": "ConnectionName",
+                "Value": {
+                  "Text": "f5d95c91-af4c-4069-9461-a543e23f454e"
+                }
+              },
+              {
+                "Name": "WorkingPath",
+                "Value": {
+                  "Text": "EK-Temp/Source/This a test file 1.docx"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "IsParked": false,
+      "Status": "Disabled",
+      "HasReferenceDiscrepancy": false,
+      "Configuration": {
+        "IsSensitive": false,
+        "StaticIP": false
+      },
+      "LastChangedBy": "b59153ce-4827-4b6e-937a-0671e0e5a0b6\\system.psa401@u4ia.io",
+      "LastChangedAt": "2026-03-02T13:41:24Z",
+      "LastAvailableHistoryAt": "2026-02-27T16:23:27.5026218Z",
+      "FeatureFlags": [
+        {
+          "Name": "enableAutomaticStepsRenumbering",
+          "IsEnabled": true
+        }
+      ],
+      "Tags": [
+        "arr-pm"
+      ]
+    }
+  ],
+  "Parameters": []
+}

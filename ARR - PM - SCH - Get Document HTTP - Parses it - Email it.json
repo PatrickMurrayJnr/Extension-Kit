@@ -1,0 +1,301 @@
+{
+  "FlowDefinitions": [
+    {
+      "FlowId": "401e0f27-8319-41a5-b699-09141ba6fe4c",
+      "FlowType": "Customer",
+      "Version": 17,
+      "Description": "ARR - PM - SCH - Get Document HTTP - Parses it - Email it",
+      "DetailedDescription": "This get the document from a ERPx document archive parses it and the store it on a SFT site.",
+      "UserId": "b59153ce-4827-4b6e-937a-0671e0e5a0b6\\system.psa401@u4ia.io",
+      "TenantId": "",
+      "Trigger": {
+        "Type": "scheduler",
+        "Version": 1,
+        "Config": {
+          "OccurrenceFrequency": "Daily",
+          "DailyConfiguration": {
+            "DailyFrequencyType": "OnceAt",
+            "DailyFrequencyDayStep": 1,
+            "DailyFrequencyOneOffTime": "11:00:00"
+          }
+        }
+      },
+      "Actions": [
+        {
+          "Type": "http-request",
+          "Version": 1,
+          "Filter": [],
+          "Condition": [],
+          "Configurations": [
+            {
+              "Type": "continue-on-error",
+              "Version": 1,
+              "Input": {
+                "Name": "Continue on Error",
+                "Properties": [
+                  {
+                    "Name": "IsEnabled",
+                    "Value": {
+                      "Text": true
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "Input": {
+            "Name": "c78d2564-a3e5-4545-908f-18c5d1f318ed",
+            "Properties": [
+              {
+                "Name": "AuthenticationType",
+                "Value": {
+                  "Text": "Bearer"
+                }
+              },
+              {
+                "Name": "IdsUrl",
+                "Value": {
+                  "Text": "{{parameters.pm_erpx_token_endpoint}}"
+                }
+              },
+              {
+                "Name": "Client",
+                "Value": {
+                  "Text": "{{parameters.pm_erpx_client_id}}"
+                }
+              },
+              {
+                "Name": "ClientSecret",
+                "Value": {
+                  "Text": "{{parameters.pm_erpx_client_secret}}"
+                }
+              },
+              {
+                "Name": "RequestedScope",
+                "Value": {
+                  "Text": "{{parameters.pm_erpx_scope}}"
+                }
+              },
+              {
+                "Name": "Method",
+                "Value": {
+                  "Text": "GET"
+                }
+              },
+              {
+                "Name": "Url",
+                "Value": {
+                  "Text": "{{parameters.pm_erpx_base_url}}v1/documents?companyId=PSO&docType=PR-CONINF&indexes=PSO%3B306501&start=0&limit=10&withFileContent=false"
+                }
+              },
+              {
+                "Name": "TenantId",
+                "Value": {
+                  "Text": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "json-parse",
+          "Version": 2,
+          "Filter": [],
+          "Condition": [],
+          "Configurations": [],
+          "Input": {
+            "Name": "8fbf87c3-1bd5-49d9-b03c-cc9e85925cd8",
+            "Properties": [
+              {
+                "Name": "SchemaSource",
+                "Value": {
+                  "Text": "Content"
+                }
+              },
+              {
+                "Name": "Schema",
+                "Value": {
+                  "Text": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"properties\":{\"start\":{\"type\":\"integer\"},\"limit\":{\"type\":\"integer\"},\"count\":{\"type\":\"integer\"},\"total\":{\"type\":\"integer\"},\"items\":{\"type\":\"array\",\"items\":[{\"type\":\"object\",\"properties\":{\"companyId\":{\"type\":\"string\"},\"docType\":{\"type\":\"string\"},\"mimeType\":{\"type\":\"string\"},\"id\":{\"type\":\"string\"},\"status\":{\"type\":\"string\"},\"revisionNo\":{\"type\":\"integer\"},\"fileName\":{\"type\":\"string\"},\"checkoutUserId\":{\"type\":\"string\"},\"lastUpdate\":{\"type\":\"object\",\"properties\":{\"updatedAt\":{\"type\":\"string\"},\"updatedBy\":{\"type\":\"string\"}},\"required\":[\"updatedAt\",\"updatedBy\"]},\"docSize\":{\"type\":\"integer\"},\"indexes\":{\"type\":\"array\",\"items\":[{\"type\":\"object\",\"properties\":{\"sequenceNo\":{\"type\":\"integer\"},\"indexValue\":{\"type\":\"string\"}},\"required\":[\"sequenceNo\",\"indexValue\"]},{\"type\":\"object\",\"properties\":{\"sequenceNo\":{\"type\":\"integer\"},\"indexValue\":{\"type\":\"string\"}},\"required\":[\"sequenceNo\",\"indexValue\"]}]},\"title\":{\"type\":\"string\"},\"description\":{\"type\":\"string\"}},\"required\":[\"companyId\",\"docType\",\"mimeType\",\"id\",\"status\",\"revisionNo\",\"fileName\",\"checkoutUserId\",\"lastUpdate\",\"docSize\",\"indexes\",\"title\",\"description\"]}]}},\"required\":[\"start\",\"limit\",\"count\",\"total\",\"items\"]}"
+                }
+              },
+              {
+                "Name": "SourceJson",
+                "Value": {
+                  "Text": "{{step1.Response}}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "http-request",
+          "Version": 1,
+          "Filter": [],
+          "Condition": [],
+          "Configurations": [],
+          "Input": {
+            "Name": "4c385364-cd21-43e1-8aaf-4eafc79a204b",
+            "Properties": [
+              {
+                "Name": "AuthenticationType",
+                "Value": {
+                  "Text": "Bearer"
+                }
+              },
+              {
+                "Name": "IdsUrl",
+                "Value": {
+                  "Text": "{{parameters.pm_erpx_token_endpoint}}"
+                }
+              },
+              {
+                "Name": "Client",
+                "Value": {
+                  "Text": "{{parameters.pm_erpx_client_id}}"
+                }
+              },
+              {
+                "Name": "ClientSecret",
+                "Value": {
+                  "Text": "{{parameters.pm_erpx_client_secret}}"
+                }
+              },
+              {
+                "Name": "RequestedScope",
+                "Value": {
+                  "Text": "{{parameters.pm_erpx_scope}}"
+                }
+              },
+              {
+                "Name": "Method",
+                "Value": {
+                  "Text": "GET"
+                }
+              },
+              {
+                "Name": "Url",
+                "Value": {
+                  "Text": "{{parameters.pm_erpx_base_url}}v1/document-revisions/b85af5d5-68e1-4961-8c4c-15cfe70272d1?companyId=PSO&limit=10"
+                }
+              },
+              {
+                "Name": "TenantId",
+                "Value": {
+                  "Text": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "json-parse",
+          "Version": 2,
+          "Filter": [],
+          "Condition": [],
+          "Configurations": [],
+          "Input": {
+            "Name": "828bc66a-5a78-4af8-a1db-a322d123fd2e",
+            "Properties": [
+              {
+                "Name": "SchemaSource",
+                "Value": {
+                  "Text": "Content"
+                }
+              },
+              {
+                "Name": "Schema",
+                "Value": {
+                  "Text": "{\"$schema\":\"http://json-schema.org/draft-04/schema#\",\"type\":\"object\",\"properties\":{\"start\":{\"type\":\"integer\"},\"limit\":{\"type\":\"integer\"},\"count\":{\"type\":\"integer\"},\"total\":{\"type\":\"integer\"},\"items\":{\"type\":\"array\",\"items\":[{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\"},\"comment\":{\"type\":\"string\"},\"fileContent\":{\"type\":\"string\"},\"fileName\":{\"type\":\"string\"},\"revisionNo\":{\"type\":\"integer\"},\"mimeType\":{\"type\":\"string\"},\"lastUpdate\":{\"type\":\"object\",\"properties\":{\"updatedAt\":{\"type\":\"string\"},\"updatedBy\":{\"type\":\"string\"}},\"required\":[\"updatedAt\",\"updatedBy\"]}},\"required\":[\"id\",\"comment\",\"fileContent\",\"fileName\",\"revisionNo\",\"mimeType\",\"lastUpdate\"]}]}},\"required\":[\"start\",\"limit\",\"count\",\"total\",\"items\"]}"
+                }
+              },
+              {
+                "Name": "SourceJson",
+                "Value": {
+                  "Text": "{{step3.Response}}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Type": "email",
+          "Version": 1,
+          "Filter": [],
+          "Condition": [],
+          "Configurations": [],
+          "Input": {
+            "Name": "f6f65d5f-44b6-4db3-ad42-03718bc19e91",
+            "Properties": [
+              {
+                "Name": "To",
+                "Value": {
+                  "Text": "{{parameters.pm_email}}"
+                }
+              },
+              {
+                "Name": "Subject",
+                "Value": {
+                  "Text": "Info about Document"
+                }
+              },
+              {
+                "Name": "BodyFormat",
+                "Value": {
+                  "Text": "Text"
+                }
+              },
+              {
+                "Name": "Body",
+                "Value": {
+                  "Text": "{{step4.ParsedContent.items}}"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "IsParked": false,
+      "Status": "Active",
+      "HasReferenceDiscrepancy": false,
+      "Configuration": {
+        "IsSensitive": false,
+        "StaticIP": false
+      },
+      "LastChangedBy": "b59153ce-4827-4b6e-937a-0671e0e5a0b6\\system.psa401@u4ia.io",
+      "LastChangedAt": "2026-03-02T17:06:12Z",
+      "LastAvailableHistoryAt": "0001-01-01T00:00:00",
+      "FeatureFlags": [
+        {
+          "Name": "enableAutomaticStepsRenumbering",
+          "IsEnabled": false
+        }
+      ]
+    }
+  ],
+  "Parameters": [
+    {
+      "Name": "pm_erpx_token_endpoint",
+      "Sensitive": true
+    },
+    {
+      "Name": "pm_erpx_client_id",
+      "Sensitive": true
+    },
+    {
+      "Name": "pm_erpx_client_secret",
+      "Sensitive": true
+    },
+    {
+      "Name": "pm_erpx_scope",
+      "Sensitive": true
+    },
+    {
+      "Name": "pm_erpx_base_url",
+      "Sensitive": true
+    },
+    {
+      "Name": "pm_email",
+      "Sensitive": true
+    }
+  ]
+}
